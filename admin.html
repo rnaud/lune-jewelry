@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUNE Admin — Studio Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0e0c;
+      --surface: #1a1814;
+      --surface2: #22201c;
+      --border: rgba(255,255,255,0.06);
+      --text: #e8e4dc;
+      --muted: #6b6860;
+      --gold: #c9a96e;
+      --gold-dim: rgba(201,169,110,0.15);
+      --green: #5e9e72;
+      --red: #b85c38;
+      --blue: #5b7fa6;
+      --purple: #7c5fa6;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 220px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 2rem 0;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      z-index: 10;
+    }
+    .sidebar-logo {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      padding: 0 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-logo span {
+      font-size: 0.6rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      display: block;
+      margin-top: 0.2rem;
+    }
+    .sidebar-nav {
+      padding: 1.5rem 0;
+      flex: 1;
+    }
+    .nav-section {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 1.5rem;
+      margin-bottom: 0.5rem;
+      margin-top: 1.5rem;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.65rem 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+      border-left: 2px solid transparent;
+    }
+    .nav-item:hover, .nav-item.active {
+      color: var(--text);
+      background: var(--gold-dim);
+      border-left-color: var(--gold);
+    }
+    .nav-icon { font-size: 1rem; width: 1.2rem; text-align: center; }
+    .sidebar-footer {
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .sidebar-footer strong { color: var(--text); display: block; margin-bottom: 0.2rem; }
+
+    /* MAIN */
+    .main {
+      margin-left: 220px;
+      flex: 1;
+      padding: 2rem 2.5rem;
+      max-width: calc(100vw - 220px);
+    }
+
+    /* TOP BAR */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+    .topbar h1 {
+      font-size: 1.4rem;
+      font-weight: 500;
+    }
+    .topbar-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .badge {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 2px;
+    }
+    .badge-gold { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(201,169,110,0.3); }
+    .badge-green { background: rgba(94,158,114,0.15); color: var(--green); border: 1px solid rgba(94,158,114,0.3); }
+    .badge-red { background: rgba(184,92,56,0.15); color: var(--red); border: 1px solid rgba(184,92,56,0.3); }
+
+    /* KPI CARDS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+    }
+    .kpi-card.gold::before { background: var(--gold); }
+    .kpi-card.green::before { background: var(--green); }
+    .kpi-card.blue::before { background: var(--blue); }
+    .kpi-card.red::before { background: var(--red); }
+    .kpi-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+    .kpi-value {
+      font-size: 2rem;
+      font-weight: 500;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .kpi-change {
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .kpi-change.up { color: var(--green); }
+    .kpi-change.down { color: var(--red); }
+
+    /* CHARTS */
+    .charts-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+    }
+    .chart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+    .chart-title {
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .chart-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+    .chart-tabs {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .chart-tab {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chart-tab.active {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border-color: rgba(201,169,110,0.3);
+    }
+
+    /* TABLES */
+    .tables-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .table-header {
+      padding: 1.2rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .table-title { font-size: 0.85rem; font-weight: 500; }
+    .table-action {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      cursor: pointer;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0.8rem 1.5rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-weight: 400;
+    }
+    td {
+      padding: 0.9rem 1.5rem;
+      font-size: 0.82rem;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    .td-name { font-weight: 500; }
+    .td-mono {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+    }
+
+    /* INVENTORY BARS */
+    .inv-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .inv-bar {
+      flex: 1;
+      height: 4px;
+      background: var(--surface2);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .inv-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.6s ease;
+    }
+    .inv-qty { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--muted); min-width: 2.5rem; text-align: right; }
+
+    /* ACCOUNTING */
+    .accounting-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .acct-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+    }
+    .acct-title {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .acct-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      font-size: 0.82rem;
+    }
+    .acct-line-label { color: var(--muted); }
+    .acct-line-val { font-family: 'DM Mono', monospace; font-size: 0.8rem; }
+    .acct-line.total {
+      border-top: 1px solid var(--border);
+      margin-top: 0.5rem;
+      padding-top: 1rem;
+      font-weight: 600;
+    }
+    .acct-line.total .acct-line-label { color: var(--text); }
+    .text-green { color: var(--green); }
+    .text-red { color: var(--red); }
+    .text-gold { color: var(--gold); }
+
+    /* ORDERS */
+    .orders-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 0.5rem;
+    }
+    .dot-green { background: var(--green); }
+    .dot-gold { background: var(--gold); }
+    .dot-red { background: var(--red); }
+    .dot-blue { background: var(--blue); }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">LUNE<span>Studio Dashboard</span></div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Overview</div>
+      <div class="nav-item active"><span class="nav-icon">◈</span> Dashboard</div>
+      <div class="nav-item"><span class="nav-icon">↗</span> Analytics</div>
+
+      <div class="nav-section">Commerce</div>
+      <div class="nav-item"><span class="nav-icon">◻</span> Orders</div>
+      <div class="nav-item"><span class="nav-icon">◇</span> Products</div>
+      <div class="nav-item"><span class="nav-icon">◈</span> Inventory</div>
+      <div class="nav-item"><span class="nav-icon">♡</span> Customers</div>
+
+      <div class="nav-section">Finance</div>
+      <div class="nav-item"><span class="nav-icon">$</span> Revenue</div>
+      <div class="nav-item"><span class="nav-icon">≡</span> Expenses</div>
+      <div class="nav-item"><span class="nav-icon">◎</span> Accounting</div>
+
+      <div class="nav-section">Studio</div>
+      <div class="nav-item"><span class="nav-icon">✦</span> Production</div>
+      <div class="nav-item"><span class="nav-icon">⊙</span> Custom Orders</div>
+      <div class="nav-item"><span class="nav-icon">⚙</span> Settings</div>
+    </nav>
+    <div class="sidebar-footer">
+      <strong>Maya Chen</strong>
+      Owner · Silver Lake Studio
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div>
+        <h1>Good morning, Maya ✦</h1>
+        <div class="topbar-meta">March 2025 · Silver Lake Studio</div>
+      </div>
+      <div class="topbar-right">
+        <span class="badge badge-green">● Live Store</span>
+        <span class="badge badge-gold">7 Open Orders</span>
+      </div>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="kpi-grid">
+      <div class="kpi-card gold">
+        <div class="kpi-label">Revenue (MTD)</div>
+        <div class="kpi-value">$18,420</div>
+        <div class="kpi-change up">↑ 23% vs last month</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Orders (MTD)</div>
+        <div class="kpi-value">84</div>
+        <div class="kpi-change up">↑ 18 new this week</div>
+      </div>
+      <div class="kpi-card blue">
+        <div class="kpi-label">Avg Order Value</div>
+        <div class="kpi-value">$219</div>
+        <div class="kpi-change up">↑ $31 vs Feb</div>
+      </div>
+      <div class="kpi-card red">
+        <div class="kpi-label">Materials Cost</div>
+        <div class="kpi-value">$4,280</div>
+        <div class="kpi-change down">↑ 8% (silver prices)</div>
+      </div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Revenue</div>
+            <div class="chart-sub">Monthly — last 12 months</div>
+          </div>
+          <div class="chart-tabs">
+            <div class="chart-tab active">Revenue</div>
+            <div class="chart-tab">Orders</div>
+            <div class="chart-tab">Profit</div>
+          </div>
+        </div>
+        <canvas id="revenueChart" height="100"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Sales by Category</div>
+            <div class="chart-sub">Current period</div>
+          </div>
+        </div>
+        <canvas id="categoryChart" height="160"></canvas>
+      </div>
+    </div>
+
+    <!-- TABLES -->
+    <div class="tables-row">
+
+      <!-- RECENT ORDERS -->
+      <div class="table-card">
+        <div class="table-header">
+          <div class="table-title">Recent Orders</div>
+          <div class="table-action">View All →</div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Item</th>
+              <th>Status</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-mono">#1084</td>
+              <td class="td-name">Vesper Necklace</td>
+              <td><span class="status-dot dot-green"></span>Shipped</td>
+              <td class="td-mono text-gold">$267</td>
+            </tr>
+            <tr>
+              <td class="td-mono">#1083</td>
+              <td class="td-name">Crescent Cuff</td>
+              <td><span class="status-dot dot-gold"></span>Production</td>
+              <td class="td-mono text-gold">$310</td>
+            </tr>
+            <tr>
+              <td class="td-mono">#1082</td>
+              <td class="td-name">Orbit Ring × 2</td>
+              <td><span class="status-dot dot-green"></span>Shipped</td>
+              <td class="td-mono text-gold">$296</td>
+            </tr>
+            <tr>
+              <td class="td-mono">#1081</td>
+              <td class="td-name">Eclipse Earrings</td>
+              <td><span class="status-dot dot-blue"></span>Processing</td>
+              <td class="td-mono text-gold">$185</td>
+            </tr>
+            <tr>
+              <td class="td-mono">#1080</td>
+              <td class="td-name">Nova Pendant</td>
+              <td><span class="status-dot dot-green"></span>Delivered</td>
+              <td class="td-mono text-gold">$224</td>
+            </tr>
+            <tr>
+              <td class="td-mono">#1079</td>
+              <td class="td-name">Custom Ring (Priya)</td>
+              <td><span class="status-dot dot-red"></span>Hold — Feedback</td>
+              <td class="td-mono text-gold">$580</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INVENTORY -->
+      <div class="table-card">
+        <div class="table-header">
+          <div class="table-title">Inventory</div>
+          <div class="table-action">Reorder →</div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Stock</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="inventoryTable"></tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- ACCOUNTING -->
+    <div class="accounting-row">
+
+      <div class="acct-card">
+        <div class="acct-title">P&amp;L — March 2025</div>
+        <div class="acct-line"><span class="acct-line-label">Gross Revenue</span><span class="acct-line-val text-gold">$18,420</span></div>
+        <div class="acct-line"><span class="acct-line-label">Returns / Refunds</span><span class="acct-line-val text-red">−$340</span></div>
+        <div class="acct-line"><span class="acct-line-label">Net Revenue</span><span class="acct-line-val">$18,080</span></div>
+        <div class="acct-line"><span class="acct-line-label">Material Costs</span><span class="acct-line-val text-red">−$4,280</span></div>
+        <div class="acct-line"><span class="acct-line-label">Shipping / Packaging</span><span class="acct-line-val text-red">−$620</span></div>
+        <div class="acct-line"><span class="acct-line-label">Platform Fees (Shopify)</span><span class="acct-line-val text-red">−$245</span></div>
+        <div class="acct-line"><span class="acct-line-label">Marketing (IG Ads)</span><span class="acct-line-val text-red">−$400</span></div>
+        <div class="acct-line total"><span class="acct-line-label">Net Profit</span><span class="acct-line-val text-green">$12,535</span></div>
+      </div>
+
+      <div class="acct-card">
+        <div class="acct-title">Cash Position</div>
+        <div class="acct-line"><span class="acct-line-label">Business Checking</span><span class="acct-line-val text-gold">$24,180</span></div>
+        <div class="acct-line"><span class="acct-line-label">Stripe Pending</span><span class="acct-line-val">$2,840</span></div>
+        <div class="acct-line"><span class="acct-line-label">PayPal Balance</span><span class="acct-line-val">$610</span></div>
+        <div class="acct-line total"><span class="acct-line-label">Total Available</span><span class="acct-line-val text-gold">$27,630</span></div>
+        <br/>
+        <div class="acct-title">Upcoming Expenses</div>
+        <div class="acct-line"><span class="acct-line-label">Silver Order (Apr 1)</span><span class="acct-line-val text-red">−$2,100</span></div>
+        <div class="acct-line"><span class="acct-line-label">Studio Rent (Apr 5)</span><span class="acct-line-val text-red">−$850</span></div>
+        <div class="acct-line"><span class="acct-line-label">Craft Fair Booth (Apr 12)</span><span class="acct-line-val text-red">−$300</span></div>
+      </div>
+
+      <div class="acct-card">
+        <div class="acct-title">Top Products (Revenue)</div>
+        <div class="acct-line"><span class="acct-line-label">Vesper Necklace</span><span class="acct-line-val text-gold">$4,806</span></div>
+        <div class="acct-line"><span class="acct-line-label">Crescent Cuff</span><span class="acct-line-val text-gold">$3,720</span></div>
+        <div class="acct-line"><span class="acct-line-label">Nova Pendant</span><span class="acct-line-val text-gold">$3,136</span></div>
+        <div class="acct-line"><span class="acct-line-label">Eclipse Earrings</span><span class="acct-line-val text-gold">$2,590</span></div>
+        <div class="acct-line"><span class="acct-line-label">Orbit Ring</span><span class="acct-line-val text-gold">$2,368</span></div>
+        <div class="acct-line"><span class="acct-line-label">Prism Studs</span><span class="acct-line-val text-gold">$1,800</span></div>
+        <br/>
+        <div class="acct-title">YTD Summary</div>
+        <div class="acct-line"><span class="acct-line-label">Total Revenue</span><span class="acct-line-val text-gold">$42,850</span></div>
+        <div class="acct-line"><span class="acct-line-label">Total Profit</span><span class="acct-line-val text-green">$28,940</span></div>
+        <div class="acct-line"><span class="acct-line-label">Margin</span><span class="acct-line-val text-green">67.5%</span></div>
+      </div>
+
+    </div>
+
+    <!-- RECENT ORDERS FULL -->
+    <div class="orders-card">
+      <div class="table-header">
+        <div class="table-title">Production Queue</div>
+        <div class="table-action">Manage →</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Customer</th>
+            <th>Item</th>
+            <th>Stage</th>
+            <th>Due</th>
+            <th>Value</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-mono">#1083</td>
+            <td>Sam W.</td>
+            <td class="td-name">Crescent Cuff</td>
+            <td><span class="badge badge-gold">Casting</span></td>
+            <td class="td-mono">Mar 8</td>
+            <td class="td-mono text-gold">$310</td>
+            <td style="color:var(--muted);font-size:0.78rem;">Adjustable, polished finish</td>
+          </tr>
+          <tr>
+            <td class="td-mono">#1081</td>
+            <td>Jade R.</td>
+            <td class="td-name">Eclipse Earrings</td>
+            <td><span class="badge badge-blue" style="background:rgba(91,127,166,0.15);color:var(--blue);border-color:rgba(91,127,166,0.3);">Wax Carving</span></td>
+            <td class="td-mono">Mar 10</td>
+            <td class="td-mono text-gold">$185</td>
+            <td style="color:var(--muted);font-size:0.78rem;">Oxidized, extra dark</td>
+          </tr>
+          <tr>
+            <td class="td-mono">#1085</td>
+            <td>Marcus T.</td>
+            <td class="td-name">Custom Signet Ring</td>
+            <td><span class="badge badge-green">Design Approval</span></td>
+            <td class="td-mono">Mar 18</td>
+            <td class="td-mono text-gold">$480</td>
+            <td style="color:var(--muted);font-size:0.78rem;">Engraving TBD</td>
+          </tr>
+          <tr>
+            <td class="td-mono">#1079</td>
+            <td>Priya K.</td>
+            <td class="td-name">Custom Stacking Set</td>
+            <td><span class="badge badge-red">Client Feedback</span></td>
+            <td class="td-mono">Mar 22</td>
+            <td class="td-mono text-gold">$580</td>
+            <td style="color:var(--muted);font-size:0.78rem;">Awaiting revision notes</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <script>
+    // Revenue chart
+    const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+    new Chart(revenueCtx, {
+      type: 'line',
+      data: {
+        labels: ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'],
+        datasets: [{
+          label: 'Revenue',
+          data: [7200, 8100, 7800, 9400, 10200, 8900, 11500, 14800, 16200, 11800, 14950, 18420],
+          borderColor: '#c9a96e',
+          backgroundColor: 'rgba(201,169,110,0.06)',
+          borderWidth: 2,
+          pointBackgroundColor: '#c9a96e',
+          pointRadius: 3,
+          pointHoverRadius: 5,
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#22201c',
+            borderColor: 'rgba(255,255,255,0.06)',
+            borderWidth: 1,
+            titleColor: '#9e9b93',
+            bodyColor: '#c9a96e',
+            callbacks: {
+              label: ctx => ` $${ctx.raw.toLocaleString()}`
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: 'rgba(255,255,255,0.04)' },
+            ticks: { color: '#6b6860', font: { size: 11 } }
+          },
+          y: {
+            grid: { color: 'rgba(255,255,255,0.04)' },
+            ticks: {
+              color: '#6b6860',
+              font: { size: 11 },
+              callback: v => '$' + (v/1000).toFixed(0) + 'k'
+            }
+          }
+        }
+      }
+    });
+
+    // Category donut
+    const catCtx = document.getElementById('categoryChart').getContext('2d');
+    new Chart(catCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Necklaces', 'Rings', 'Earrings', 'Cuffs', 'Custom'],
+        datasets: [{
+          data: [38, 26, 14, 12, 10],
+          backgroundColor: ['#c9a96e','#5e9e72','#5b7fa6','#7c5fa6','#b85c38'],
+          borderColor: '#1a1814',
+          borderWidth: 3,
+          hoverOffset: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        cutout: '68%',
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              color: '#9e9b93',
+              font: { size: 11 },
+              padding: 16,
+              boxWidth: 10,
+              boxHeight: 10
+            }
+          },
+          tooltip: {
+            backgroundColor: '#22201c',
+            borderColor: 'rgba(255,255,255,0.06)',
+            borderWidth: 1,
+            titleColor: '#9e9b93',
+            bodyColor: '#e8e4dc',
+            callbacks: {
+              label: ctx => ` ${ctx.label}: ${ctx.raw}%`
+            }
+          }
+        }
+      }
+    });
+
+    // Inventory table
+    const inventory = [
+      { name: 'Vesper Necklace', qty: 6, max: 20, color: '#c9a96e' },
+      { name: 'Orbit Ring', qty: 12, max: 20, color: '#5e9e72' },
+      { name: 'Nova Pendant', qty: 4, max: 20, color: '#c9a96e' },
+      { name: 'Eclipse Earrings', qty: 8, max: 20, color: '#5b7fa6' },
+      { name: 'Crescent Cuff', qty: 2, max: 20, color: '#b85c38' },
+      { name: 'Prism Studs', qty: 15, max: 20, color: '#5e9e72' },
+      { name: 'Sterling Wire (oz)', qty: 18, max: 40, color: '#9e9b93' },
+      { name: 'Gold Fill Wire (oz)', qty: 7, max: 20, color: '#c9a96e' },
+    ];
+
+    const tbody = document.getElementById('inventoryTable');
+    inventory.forEach(item => {
+      const pct = Math.round((item.qty / item.max) * 100);
+      const low = pct < 25;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="td-name">${item.name}</td>
+        <td>
+          <div class="inv-bar-wrap">
+            <div class="inv-bar">
+              <div class="inv-bar-fill" style="width:${pct}%;background:${low ? '#b85c38' : item.color}"></div>
+            </div>
+            <span class="inv-qty" style="color:${low ? '#b85c38' : 'var(--muted)'}">${item.qty}</span>
+          </div>
+        </td>
+        <td>${low ? '<span class="badge badge-red">Low</span>' : '<span style="color:var(--muted);font-size:0.72rem;">OK</span>'}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  </script>
+</body>
+</html>
