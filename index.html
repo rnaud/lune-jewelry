@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUNE — Jewelry for the Strange & Beautiful</title>
+  <title>LUNE by Jessica Prange — Jewelry for the Strange & Beautiful</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
@@ -38,13 +38,12 @@
       align-items: center;
       justify-content: space-between;
       padding: 1.5rem 3rem;
-      mix-blend-mode: multiply;
-      transition: background 0.3s;
+      transition: background 0.3s, padding 0.3s;
     }
     nav.scrolled {
       background: var(--cream);
-      mix-blend-mode: normal;
       border-bottom: 1px solid rgba(0,0,0,0.08);
+      padding: 1rem 3rem;
     }
     .nav-logo {
       font-family: 'Cormorant Garamond', serif;
@@ -69,6 +68,11 @@
       transition: opacity 0.2s;
     }
     .nav-links a:hover { opacity: 1; }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
     .nav-cart {
       font-size: 0.75rem;
       letter-spacing: 0.15em;
@@ -79,9 +83,63 @@
     }
     .nav-cart:hover { opacity: 1; }
 
+    /* HAMBURGER */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--dark);
+      transition: all 0.3s;
+    }
+
+    /* MOBILE MENU */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--cream);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .mobile-menu.open {
+      display: flex;
+      opacity: 1;
+      pointer-events: all;
+    }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--dark);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+    }
+    .mobile-menu-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--dark);
+      opacity: 0.5;
+    }
+
     /* HERO */
     .hero {
-      height: 100vh;
+      min-height: 100vh;
       display: grid;
       grid-template-columns: 1fr 1fr;
       overflow: hidden;
@@ -92,6 +150,7 @@
       flex-direction: column;
       justify-content: flex-end;
       padding: 4rem;
+      padding-top: 8rem;
       position: relative;
       overflow: hidden;
     }
@@ -114,7 +173,7 @@
     }
     .hero-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(3.5rem, 6vw, 6rem);
+      font-size: clamp(3rem, 5vw, 6rem);
       font-weight: 300;
       line-height: 1.0;
       color: var(--cream);
@@ -226,8 +285,8 @@
       to { transform: translateX(-50%); }
     }
 
-    /* COLLECTION */
-    section { padding: 7rem 3rem; }
+    /* SECTIONS */
+    section { padding: 5rem 3rem; }
     .section-label {
       font-size: 0.7rem;
       letter-spacing: 0.3em;
@@ -237,12 +296,13 @@
     }
     .section-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.5rem, 4vw, 4rem);
+      font-size: clamp(2rem, 4vw, 4rem);
       font-weight: 300;
       line-height: 1.1;
-      margin-bottom: 4rem;
+      margin-bottom: 3rem;
     }
 
+    /* COLLECTION */
     .collection-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -251,7 +311,6 @@
     .product-card {
       position: relative;
       cursor: pointer;
-      group: true;
     }
     .product-img {
       width: 100%;
@@ -294,10 +353,7 @@
       letter-spacing: 0.1em;
       margin-bottom: 0.5rem;
     }
-    .product-price {
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
+    .product-price { font-size: 0.9rem; font-weight: 500; }
     .product-add {
       position: absolute;
       bottom: 4.5rem;
@@ -329,7 +385,7 @@
     }
     .story-visual {
       background: var(--charcoal);
-      min-height: 600px;
+      min-height: 560px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -343,25 +399,16 @@
       height: 100%;
       background: radial-gradient(ellipse at 30% 60%, rgba(201,169,110,0.12) 0%, transparent 60%);
     }
-    .story-visual svg {
-      width: 60%;
-      position: relative;
-      z-index: 1;
-    }
+    .story-visual svg { width: 60%; position: relative; z-index: 1; }
     .story-content {
-      padding: 6rem 5rem;
+      padding: 5rem 4rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
-    .story-content .section-title {
-      color: var(--cream);
-    }
-    .story-content .section-label {
-      color: var(--gold);
-    }
+    .story-content .section-title { color: var(--cream); }
     .story-body {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       line-height: 2;
       color: var(--silver);
       margin-bottom: 2.5rem;
@@ -369,19 +416,19 @@
     .story-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-      padding-top: 2.5rem;
+      gap: 1.5rem;
+      padding-top: 2rem;
       border-top: 1px solid rgba(255,255,255,0.08);
     }
     .stat-num {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.5rem;
+      font-size: 2.2rem;
       font-weight: 300;
       color: var(--gold);
       display: block;
     }
     .stat-label {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--silver);
@@ -392,13 +439,11 @@
     .process-steps {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 3rem;
-      margin-top: 4rem;
+      gap: 2.5rem;
     }
-    .process-step { position: relative; }
     .step-num {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 5rem;
+      font-size: 4rem;
       font-weight: 300;
       color: rgba(0,0,0,0.05);
       line-height: 1;
@@ -406,7 +451,7 @@
     }
     .step-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.4rem;
+      font-size: 1.3rem;
       margin-bottom: 0.8rem;
     }
     .step-desc {
@@ -416,34 +461,74 @@
       opacity: 0.7;
     }
 
+    /* JESSICA SECTION */
+    .jessica {
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .jessica-visual {
+      aspect-ratio: 4/5;
+      background: var(--bone);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .jessica-visual svg { width: 70%; }
+    .jessica-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+    }
+    .jessica-attr {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+    .jessica-bio {
+      font-size: 0.88rem;
+      line-height: 1.9;
+      color: var(--charcoal);
+      opacity: 0.75;
+    }
+
     /* TESTIMONIALS */
-    .testimonials { text-align: center; }
+    .testimonials { background: var(--bone); }
     .testimonial-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-      margin-top: 4rem;
-      text-align: left;
+      gap: 1.5rem;
     }
     .testimonial-card {
       border: 1px solid rgba(0,0,0,0.08);
-      padding: 2.5rem;
+      padding: 2rem;
+      background: var(--cream);
     }
     .testimonial-stars {
       color: var(--gold);
-      font-size: 0.9rem;
-      margin-bottom: 1.2rem;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
       letter-spacing: 0.1em;
     }
     .testimonial-text {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-style: italic;
       line-height: 1.8;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.2rem;
     }
     .testimonial-author {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--silver);
@@ -453,18 +538,18 @@
     .newsletter {
       background: var(--dark);
       text-align: center;
-      padding: 6rem 3rem;
+      padding: 6rem 2rem;
     }
     .newsletter .section-title { color: var(--cream); margin-bottom: 1rem; }
     .newsletter-sub {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--silver);
-      margin-bottom: 3rem;
+      margin-bottom: 2.5rem;
     }
     .newsletter-form {
       display: flex;
       gap: 0;
-      max-width: 460px;
+      max-width: 440px;
       margin: 0 auto;
     }
     .newsletter-form input {
@@ -473,17 +558,18 @@
       border: 1px solid rgba(255,255,255,0.15);
       border-right: none;
       color: var(--cream);
-      padding: 1rem 1.5rem;
+      padding: 1rem 1.2rem;
       font-size: 0.85rem;
       font-family: 'DM Sans', sans-serif;
       outline: none;
+      min-width: 0;
     }
     .newsletter-form input::placeholder { color: var(--silver); }
     .newsletter-form button {
       background: var(--gold);
       border: 1px solid var(--gold);
       color: var(--dark);
-      padding: 1rem 1.8rem;
+      padding: 1rem 1.5rem;
       font-size: 0.7rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
@@ -491,11 +577,9 @@
       font-family: 'DM Sans', sans-serif;
       font-weight: 500;
       transition: all 0.2s;
+      white-space: nowrap;
     }
-    .newsletter-form button:hover {
-      background: transparent;
-      color: var(--gold);
-    }
+    .newsletter-form button:hover { background: transparent; color: var(--gold); }
 
     /* FOOTER */
     footer {
@@ -506,13 +590,19 @@
     .footer-grid {
       display: grid;
       grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 4rem;
-      margin-bottom: 4rem;
+      gap: 3rem;
+      margin-bottom: 3rem;
     }
     .footer-brand .nav-logo {
       display: block;
       color: var(--cream);
-      margin-bottom: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .footer-byline {
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
     }
     .footer-tagline {
       font-size: 0.8rem;
@@ -521,16 +611,14 @@
       max-width: 22ch;
     }
     .footer-col h4 {
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       letter-spacing: 0.25em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.2rem;
     }
     .footer-col ul { list-style: none; }
-    .footer-col ul li {
-      margin-bottom: 0.8rem;
-    }
+    .footer-col ul li { margin-bottom: 0.7rem; }
     .footer-col ul a {
       font-size: 0.82rem;
       color: var(--silver);
@@ -544,16 +632,15 @@
       align-items: center;
       padding-top: 2rem;
       border-top: 1px solid rgba(255,255,255,0.06);
+      flex-wrap: wrap;
+      gap: 1rem;
     }
     .footer-bottom p {
       font-size: 0.72rem;
       color: var(--silver);
       opacity: 0.5;
     }
-    .footer-socials {
-      display: flex;
-      gap: 1.5rem;
-    }
+    .footer-socials { display: flex; gap: 1.5rem; }
     .footer-socials a {
       font-size: 0.7rem;
       letter-spacing: 0.15em;
@@ -564,42 +651,90 @@
     }
     .footer-socials a:hover { color: var(--cream); }
 
-    /* CURSOR */
-    .cursor {
-      width: 8px;
-      height: 8px;
-      background: var(--gold);
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 9999;
-      transition: transform 0.1s;
-      mix-blend-mode: multiply;
-    }
-    .cursor-ring {
-      width: 36px;
-      height: 36px;
-      border: 1px solid var(--gold);
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 9998;
-      transition: transform 0.15s, width 0.2s, height 0.2s;
-      mix-blend-mode: multiply;
+    /* CURSOR (desktop only) */
+    .cursor, .cursor-ring { display: none; }
+    @media (pointer: fine) {
+      .cursor {
+        display: block;
+        width: 8px; height: 8px;
+        background: var(--gold);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        mix-blend-mode: multiply;
+      }
+      .cursor-ring {
+        display: block;
+        width: 36px; height: 36px;
+        border: 1px solid var(--gold);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9998;
+        mix-blend-mode: multiply;
+      }
     }
 
-    @media (max-width: 900px) {
-      nav { padding: 1.5rem; }
-      .hero { grid-template-columns: 1fr; }
-      .hero-right { display: none; }
-      .hero-left { padding: 2rem; padding-top: 6rem; }
+    /* ======= RESPONSIVE ======= */
+    @media (max-width: 1024px) {
       .collection-grid { grid-template-columns: repeat(2, 1fr); }
-      .story { grid-template-columns: 1fr; }
-      .story-visual { min-height: 300px; }
-      .story-content { padding: 3rem 2rem; }
-      .process-steps { grid-template-columns: repeat(2, 1fr); }
-      .testimonial-grid { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
+      .process-steps { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      nav.scrolled { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-logo { font-size: 1.5rem; letter-spacing: 0.3em; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: 100svh;
+      }
+      .hero-left {
+        padding: 2rem 1.5rem;
+        padding-top: 7rem;
+        min-height: 100svh;
+        justify-content: center;
+      }
+      .hero-right { display: none; }
+      .hero-sub { max-width: 100%; }
+
+      section { padding: 4rem 1.5rem; }
+
+      .collection-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .product-add { opacity: 1; transform: translateY(0); }
+
+      .story {
+        grid-template-columns: 1fr;
+      }
+      .story-visual { min-height: 280px; }
+      .story-content { padding: 3rem 1.5rem; }
+      .story-stats { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      .stat-num { font-size: 1.8rem; }
+
+      .jessica {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .jessica-visual { aspect-ratio: 1/1; }
+
+      .testimonial-grid { grid-template-columns: 1fr; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      footer { padding: 3rem 1.5rem 2rem; }
+    }
+
+    @media (max-width: 480px) {
+      .collection-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr; gap: 2rem; }
+      .story-stats { grid-template-columns: 1fr; gap: 1rem; }
+      .newsletter-form { flex-direction: column; }
+      .newsletter-form input { border-right: 1px solid rgba(255,255,255,0.15); border-bottom: none; }
+      .newsletter-form button { padding: 0.9rem; }
     }
   </style>
 </head>
@@ -608,16 +743,32 @@
   <div class="cursor" id="cursor"></div>
   <div class="cursor-ring" id="cursorRing"></div>
 
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <span class="mobile-menu-close" id="menuClose">✕</span>
+    <a href="#collection" onclick="closeMobileMenu()">Shop</a>
+    <a href="#story" onclick="closeMobileMenu()">Our Story</a>
+    <a href="#jessica" onclick="closeMobileMenu()">Jessica</a>
+    <a href="#process" onclick="closeMobileMenu()">Craft</a>
+    <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+  </div>
+
   <!-- NAV -->
   <nav id="nav">
     <a href="#" class="nav-logo">LUNE</a>
     <ul class="nav-links">
       <li><a href="#collection">Shop</a></li>
       <li><a href="#story">Our Story</a></li>
+      <li><a href="#jessica">Jessica</a></li>
       <li><a href="#process">Craft</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <span class="nav-cart">Bag (0)</span>
+    <div class="nav-right">
+      <span class="nav-cart">Bag (0)</span>
+      <div class="nav-hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
   </nav>
 
   <!-- HERO -->
@@ -625,11 +776,10 @@
     <div class="hero-left">
       <p class="hero-eyebrow">Silver Lake, Los Angeles — Est. 2019</p>
       <h1 class="hero-title">Jewelry for the<br /><em>strange</em><br />& beautiful.</h1>
-      <p class="hero-sub">Handcrafted in our Silver Lake studio. Each piece is made to be worn hard, loved longer.</p>
+      <p class="hero-sub">Handcrafted by Jessica Prange in her Silver Lake studio. Each piece is made to be worn hard, loved longer.</p>
       <a href="#collection" class="hero-cta">Explore the Collection</a>
     </div>
     <div class="hero-right">
-      <!-- Decorative SVG ring -->
       <svg class="hero-ring-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="200" cy="200" r="140" stroke="#c9a96e" stroke-width="2" opacity="0.3"/>
         <circle cx="200" cy="200" r="120" stroke="#c9a96e" stroke-width="8"/>
@@ -646,16 +796,16 @@
   <!-- MARQUEE -->
   <div class="marquee-wrap">
     <div class="marquee">
-      <span>Handmade in Silver Lake</span><span class="dot">✦</span>
+      <span>Handmade by Jessica Prange</span><span class="dot">✦</span>
       <span>Sterling Silver &amp; Gold Fill</span><span class="dot">✦</span>
       <span>Ethically Sourced</span><span class="dot">✦</span>
       <span>Made to Order</span><span class="dot">✦</span>
-      <span>Handmade in Silver Lake</span><span class="dot">✦</span>
+      <span>Silver Lake, Los Angeles</span><span class="dot">✦</span>
+      <span>Handmade by Jessica Prange</span><span class="dot">✦</span>
       <span>Sterling Silver &amp; Gold Fill</span><span class="dot">✦</span>
       <span>Ethically Sourced</span><span class="dot">✦</span>
       <span>Made to Order</span><span class="dot">✦</span>
-      <span>Handmade in Silver Lake</span><span class="dot">✦</span>
-      <span>Sterling Silver &amp; Gold Fill</span><span class="dot">✦</span>
+      <span>Silver Lake, Los Angeles</span><span class="dot">✦</span>
     </div>
   </div>
 
@@ -665,8 +815,6 @@
     <h2 class="section-title">The Celestial<br />Collection</h2>
 
     <div class="collection-grid">
-
-      <!-- Product 1 -->
       <div class="product-card">
         <div class="product-img">
           <div class="product-badge">New</div>
@@ -684,14 +832,12 @@
         <div class="product-price">$148</div>
       </div>
 
-      <!-- Product 2 -->
       <div class="product-card">
         <div class="product-img" style="background:#e8e2d6;">
           <svg viewBox="0 0 200 240" fill="none">
             <path d="M100 30 L115 80 L165 80 L125 110 L140 160 L100 130 L60 160 L75 110 L35 80 L85 80 Z" stroke="#c9a96e" stroke-width="2" fill="rgba(201,169,110,0.1)"/>
             <line x1="100" y1="30" x2="100" y2="10" stroke="#9e9b93" stroke-width="1.5"/>
             <circle cx="100" cy="8" r="4" fill="#c9a96e"/>
-            <circle cx="100" cy="165" r="3" fill="#c9a96e" opacity="0.6"/>
             <line x1="100" y1="168" x2="100" y2="210" stroke="#9e9b93" stroke-width="1"/>
           </svg>
           <button class="product-add">Add to Bag</button>
@@ -701,14 +847,12 @@
         <div class="product-price">$224</div>
       </div>
 
-      <!-- Product 3 -->
       <div class="product-card">
         <div class="product-img">
           <div class="product-badge" style="background:var(--sage);">Limited</div>
           <svg viewBox="0 0 200 200" fill="none">
             <rect x="70" y="70" width="60" height="60" rx="4" stroke="#9e9b93" stroke-width="5" transform="rotate(45 100 100)"/>
             <rect x="80" y="80" width="40" height="40" rx="2" stroke="#c9a96e" stroke-width="1.5" transform="rotate(45 100 100)"/>
-            <circle cx="100" cy="100" r="8" fill="#c9a96e" opacity="0.4"/>
             <circle cx="100" cy="100" r="4" fill="#c9a96e"/>
           </svg>
           <button class="product-add">Add to Bag</button>
@@ -718,14 +862,12 @@
         <div class="product-price">$185</div>
       </div>
 
-      <!-- Product 4 -->
       <div class="product-card">
         <div class="product-img" style="background:#ede8dc;">
           <svg viewBox="0 0 200 200" fill="none">
             <path d="M100 40 C130 40 155 65 155 100 C155 135 130 160 100 160 C70 160 45 135 45 100 C45 65 70 40 100 40Z" stroke="#9e9b93" stroke-width="4" fill="none"/>
             <path d="M100 60 C118 60 133 78 133 100 C133 122 118 140 100 140" stroke="#c9a96e" stroke-width="1.5" fill="none"/>
             <circle cx="100" cy="40" r="6" fill="#c9a96e"/>
-            <path d="M100 160 L100 185" stroke="#9e9b93" stroke-width="1.5"/>
           </svg>
           <button class="product-add">Add to Bag</button>
         </div>
@@ -734,13 +876,12 @@
         <div class="product-price">$310</div>
       </div>
 
-      <!-- Product 5 -->
       <div class="product-card">
         <div class="product-img">
           <svg viewBox="0 0 200 200" fill="none">
             <circle cx="100" cy="100" r="55" stroke="#c9a96e" stroke-width="2" stroke-dasharray="3 6"/>
             <path d="M70 80 L100 50 L130 80 L130 120 L100 150 L70 120 Z" stroke="#9e9b93" stroke-width="4" fill="rgba(158,155,147,0.1)"/>
-            <circle cx="100" cy="100" r="10" fill="rgba(201,169,110,0.3)" stroke="#c9a96e" stroke-width="1.5"/>
+            <circle cx="100" cy="100" r="4" fill="#c9a96e"/>
           </svg>
           <button class="product-add">Add to Bag</button>
         </div>
@@ -749,7 +890,6 @@
         <div class="product-price">$96</div>
       </div>
 
-      <!-- Product 6 -->
       <div class="product-card">
         <div class="product-img" style="background:#e5dfd5;">
           <div class="product-badge" style="background:var(--rust);">Bestseller</div>
@@ -766,7 +906,6 @@
         <div class="product-material">Sterling Silver · 16–20" Chain</div>
         <div class="product-price">$267</div>
       </div>
-
     </div>
   </section>
 
@@ -775,8 +914,6 @@
     <div class="story-visual">
       <svg viewBox="0 0 400 500" fill="none">
         <rect x="100" y="80" width="200" height="340" rx="8" stroke="rgba(201,169,110,0.3)" stroke-width="1"/>
-        <rect x="120" y="100" width="160" height="300" rx="4" stroke="rgba(158,155,147,0.2)" stroke-width="1" stroke-dasharray="2 4"/>
-        <!-- Simplified workbench tools -->
         <circle cx="200" cy="180" r="40" stroke="#c9a96e" stroke-width="2" opacity="0.6"/>
         <circle cx="200" cy="180" r="25" stroke="#9e9b93" stroke-width="1" stroke-dasharray="3 5"/>
         <path d="M160 280 L240 280 L250 320 L150 320 Z" stroke="#c9a96e" stroke-width="1.5" fill="rgba(201,169,110,0.05)"/>
@@ -789,16 +926,16 @@
     </div>
     <div class="story-content">
       <p class="section-label">Our Story</p>
-      <h2 class="section-title" style="color:var(--cream);">Made in a<br />Silver Lake<br />garage. Still.</h2>
+      <h2 class="section-title" style="color:var(--cream);">Born in a<br />Silver Lake<br />garage. Still.</h2>
       <p class="story-body">
-        LUNE started when Maya sold her first ring at the Silverlake Flea for $40. That was 2019. The garage is still the studio. The process is still the same — wax carving, lost-wax casting, hand-finishing. Just more rings now.
+        Jessica Prange sold her first ring at the Silverlake Flea for $40 in 2019. The garage is still the studio. The process is still the same — wax carving, lost-wax casting, hand-finishing. Just more rings now.
         <br/><br/>
         Every piece is made to earn its place on your body. Not decorative. Wearable. The kind of jewelry that gets better with a scratch.
       </p>
       <div class="story-stats">
         <div>
           <span class="stat-num">2,400+</span>
-          <span class="stat-label">Pieces Sold</span>
+          <span class="stat-label">Pieces Made</span>
         </div>
         <div>
           <span class="stat-num">100%</span>
@@ -812,42 +949,75 @@
     </div>
   </section>
 
+  <!-- JESSICA -->
+  <section class="jessica" id="jessica">
+    <div class="jessica-visual">
+      <svg viewBox="0 0 300 380" fill="none">
+        <!-- Stylized portrait placeholder -->
+        <circle cx="150" cy="120" r="70" stroke="#c9a96e" stroke-width="1.5" opacity="0.4"/>
+        <circle cx="150" cy="120" r="55" fill="rgba(201,169,110,0.06)" stroke="#9e9b93" stroke-width="1" stroke-dasharray="2 5"/>
+        <!-- Head silhouette -->
+        <ellipse cx="150" cy="105" rx="32" ry="38" fill="rgba(201,169,110,0.12)" stroke="#c9a96e" stroke-width="1.5"/>
+        <!-- Shoulders -->
+        <path d="M90 200 Q110 170 150 165 Q190 170 210 200 L220 260 L80 260 Z" fill="rgba(201,169,110,0.08)" stroke="#c9a96e" stroke-width="1.5"/>
+        <!-- Ring on finger detail -->
+        <line x1="105" y1="290" x2="195" y2="290" stroke="rgba(201,169,110,0.2)" stroke-width="1"/>
+        <circle cx="150" cy="320" r="18" stroke="#c9a96e" stroke-width="2"/>
+        <circle cx="150" cy="320" r="10" stroke="#9e9b93" stroke-width="1" stroke-dasharray="2 3"/>
+        <circle cx="150" cy="320" r="4" fill="#c9a96e" opacity="0.6"/>
+        <!-- Decorative elements -->
+        <path d="M50 80 Q80 50 150 60 Q220 50 250 80" stroke="rgba(201,169,110,0.15)" stroke-width="1" fill="none"/>
+        <circle cx="50" cy="80" r="3" fill="#c9a96e" opacity="0.3"/>
+        <circle cx="250" cy="80" r="3" fill="#c9a96e" opacity="0.3"/>
+      </svg>
+    </div>
+    <div>
+      <p class="section-label">The Maker</p>
+      <p class="jessica-quote">"I wanted to make things that felt like they'd always existed. Like finding them, not buying them."</p>
+      <p class="jessica-attr">— Jessica Prange, Founder of LUNE</p>
+      <p class="jessica-bio">
+        Jessica grew up between Stuttgart and San Francisco before landing in Silver Lake with a metalsmithing class, a credit card, and too many opinions about texture. She spent three years taking commissions out of her apartment before LUNE became a real thing.<br/><br/>
+        Her work sits somewhere between geological and galactic — things that look like they fell from orbit or were pulled from the earth. She takes a limited number of custom commissions each quarter. Inquiries at the bottom of the page.
+      </p>
+    </div>
+  </section>
+
   <!-- PROCESS -->
   <section class="process" id="process">
     <p class="section-label">How It's Made</p>
     <h2 class="section-title">The Craft</h2>
     <div class="process-steps">
-      <div class="process-step">
+      <div>
         <div class="step-num">01</div>
         <h3 class="step-title">Sketch & Design</h3>
-        <p class="step-desc">Every piece starts as a sketch — usually at 1am with bad wine. Form follows feeling, not trend.</p>
+        <p class="step-desc">Every piece starts as a sketch — usually late at night. Form follows feeling, not trend.</p>
       </div>
-      <div class="process-step">
+      <div>
         <div class="step-num">02</div>
         <h3 class="step-title">Wax Carving</h3>
-        <p class="step-desc">We carve each model from jeweler's wax by hand. It takes time. That's the point.</p>
+        <p class="step-desc">Jessica carves each model from jeweler's wax by hand. It takes time. That's the point.</p>
       </div>
-      <div class="process-step">
+      <div>
         <div class="step-num">03</div>
         <h3 class="step-title">Lost-Wax Cast</h3>
-        <p class="step-desc">The wax model gets encased in plaster and burned away, replaced by molten silver or gold.</p>
+        <p class="step-desc">The wax model is encased in plaster and burned away, replaced by molten silver or gold.</p>
       </div>
-      <div class="process-step">
+      <div>
         <div class="step-num">04</div>
         <h3 class="step-title">Hand Finish</h3>
-        <p class="step-desc">Filed, sanded, polished, and inspected. No shortcuts. Imperfections only if they're beautiful.</p>
+        <p class="step-desc">Filed, sanded, polished, inspected. No shortcuts. Imperfections only if they're beautiful.</p>
       </div>
     </div>
   </section>
 
   <!-- TESTIMONIALS -->
-  <section class="testimonials" style="background:var(--bone);" id="contact">
+  <section class="testimonials" id="contact">
     <p class="section-label">Word of Mouth</p>
     <h2 class="section-title">From the People<br />Who Wear It</h2>
     <div class="testimonial-grid">
       <div class="testimonial-card">
         <div class="testimonial-stars">★★★★★</div>
-        <p class="testimonial-text">"I've had the Crescent Cuff on since I got it six months ago. It's been to three countries. It looks better now than when I opened the box."</p>
+        <p class="testimonial-text">"I've had the Crescent Cuff on for six months. It's been to three countries. It looks better now than when I opened the box."</p>
         <span class="testimonial-author">— Jade R., Echo Park</span>
       </div>
       <div class="testimonial-card">
@@ -857,7 +1027,7 @@
       </div>
       <div class="testimonial-card">
         <div class="testimonial-stars">★★★★★</div>
-        <p class="testimonial-text">"The wait was worth it. Got a custom piece done and Maya was thoughtful about every choice. Nothing like this at the mall."</p>
+        <p class="testimonial-text">"Got a custom piece from Jessica and she was thoughtful about every single choice. Nothing like this at the mall."</p>
         <span class="testimonial-author">— Priya K., Atwater Village</span>
       </div>
     </div>
@@ -866,8 +1036,8 @@
   <!-- NEWSLETTER -->
   <section class="newsletter">
     <p class="section-label">Stay Close</p>
-    <h2 class="section-title" style="color:var(--cream);font-size:2.5rem;">New pieces.<br />No noise.</h2>
-    <p class="newsletter-sub">Drop your email. We send when something worth seeing exists.</p>
+    <h2 class="section-title" style="color:var(--cream);font-size:clamp(1.8rem,4vw,2.5rem);">New pieces.<br />No noise.</h2>
+    <p class="newsletter-sub">Drop your email. Jessica sends when something worth seeing exists.</p>
     <form class="newsletter-form" onsubmit="return false;">
       <input type="email" placeholder="your@email.com" />
       <button type="submit">Join</button>
@@ -879,6 +1049,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="#" class="nav-logo">LUNE</a>
+        <p class="footer-byline">by Jessica Prange</p>
         <p class="footer-tagline">Handcrafted jewelry from a Silver Lake garage. For the strange and the beautiful.</p>
       </div>
       <div class="footer-col">
@@ -895,7 +1066,7 @@
       <div class="footer-col">
         <h4>Info</h4>
         <ul>
-          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Jessica's Story</a></li>
           <li><a href="#">The Craft</a></li>
           <li><a href="#">Care Guide</a></li>
           <li><a href="#">Sizing</a></li>
@@ -908,13 +1079,13 @@
           <li><a href="#">2417 Rowena Ave</a></li>
           <li><a href="#">Silver Lake, CA 90039</a></li>
           <li><a href="#">By appointment</a></li>
-          <li><a href="#">hello@lunestudio.co</a></li>
-          <li><a href="#">@lunestudio</a></li>
+          <li><a href="#">jessica@lunestudio.co</a></li>
+          <li><a href="#">@lunebyjessica</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2025 LUNE Studio. All rights reserved.</p>
+      <p>© 2025 LUNE by Jessica Prange. All rights reserved.</p>
       <div class="footer-socials">
         <a href="#">Instagram</a>
         <a href="#">TikTok</a>
@@ -924,23 +1095,25 @@
   </footer>
 
   <script>
-    // Cursor
+    // Custom cursor (desktop)
     const cursor = document.getElementById('cursor');
     const ring = document.getElementById('cursorRing');
-    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
-    document.addEventListener('mousemove', e => {
-      mouseX = e.clientX; mouseY = e.clientY;
-      cursor.style.left = mouseX - 4 + 'px';
-      cursor.style.top = mouseY - 4 + 'px';
-    });
-    function animateRing() {
-      ringX += (mouseX - ringX - 18) * 0.12;
-      ringY += (mouseY - ringY - 18) * 0.12;
-      ring.style.left = ringX + 'px';
-      ring.style.top = ringY + 'px';
-      requestAnimationFrame(animateRing);
+    if (cursor && ring) {
+      let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+      document.addEventListener('mousemove', e => {
+        mouseX = e.clientX; mouseY = e.clientY;
+        cursor.style.left = mouseX - 4 + 'px';
+        cursor.style.top = mouseY - 4 + 'px';
+      });
+      function animateRing() {
+        ringX += (mouseX - ringX - 18) * 0.12;
+        ringY += (mouseY - ringY - 18) * 0.12;
+        ring.style.left = ringX + 'px';
+        ring.style.top = ringY + 'px';
+        requestAnimationFrame(animateRing);
+      }
+      animateRing();
     }
-    animateRing();
 
     // Nav scroll
     const nav = document.getElementById('nav');
@@ -948,12 +1121,13 @@
       nav.classList.toggle('scrolled', window.scrollY > 60);
     });
 
-    // Intersection observer for subtle fade-ins
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) e.target.style.opacity = '1';
-      });
-    }, { threshold: 0.1 });
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuClose = document.getElementById('menuClose');
+    hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+    menuClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    function closeMobileMenu() { mobileMenu.classList.remove('open'); }
   </script>
 </body>
 </html>

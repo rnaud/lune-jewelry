@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUNE Admin — Studio Dashboard</title>
+  <title>LUNE Admin — Jessica Prange Studio Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -32,6 +32,29 @@
       min-height: 100vh;
       display: flex;
     }
+
+    /* MOBILE SIDEBAR TOGGLE */
+    .sidebar-toggle {
+      display: none;
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      z-index: 200;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 0.8rem;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 9;
+    }
+    .sidebar-overlay.open { display: block; }
 
     /* SIDEBAR */
     .sidebar {
@@ -106,6 +129,7 @@
       flex: 1;
       padding: 2rem 2.5rem;
       max-width: calc(100vw - 220px);
+      overflow-x: hidden;
     }
 
     /* TOP BAR */
@@ -364,12 +388,47 @@
     .dot-gold { background: var(--gold); }
     .dot-red { background: var(--red); }
     .dot-blue { background: var(--blue); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .charts-row { grid-template-columns: 1fr; }
+      .tables-row { grid-template-columns: 1fr; }
+      .accounting-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+        z-index: 10;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-toggle { display: block; }
+      .main {
+        margin-left: 0;
+        max-width: 100vw;
+        padding: 4.5rem 1rem 2rem;
+      }
+      .kpi-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+      .kpi-value { font-size: 1.5rem; }
+      .topbar h1 { font-size: 1.1rem; }
+      .topbar-right { flex-wrap: wrap; gap: 0.5rem; }
+    }
+
+    @media (max-width: 480px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .topbar { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    }
   </style>
 </head>
 <body>
 
+  <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
   <!-- SIDEBAR -->
-  <aside class="sidebar">
+  <aside class="sidebar" id="sidebar">
     <div class="sidebar-logo">LUNE<span>Studio Dashboard</span></div>
     <nav class="sidebar-nav">
       <div class="nav-section">Overview</div>
@@ -393,7 +452,7 @@
       <div class="nav-item"><span class="nav-icon">⚙</span> Settings</div>
     </nav>
     <div class="sidebar-footer">
-      <strong>Maya Chen</strong>
+      <strong>Jessica Prange</strong>
       Owner · Silver Lake Studio
     </div>
   </aside>
@@ -404,7 +463,7 @@
     <!-- TOPBAR -->
     <div class="topbar">
       <div>
-        <h1>Good morning, Maya ✦</h1>
+        <h1>Good morning, Jessica ✦</h1>
         <div class="topbar-meta">March 2025 · Silver Lake Studio</div>
       </div>
       <div class="topbar-right">
@@ -774,6 +833,19 @@
         <td>${low ? '<span class="badge badge-red">Low</span>' : '<span style="color:var(--muted);font-size:0.72rem;">OK</span>'}</td>
       `;
       tbody.appendChild(tr);
+    });
+
+    // Mobile sidebar toggle
+    const toggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    toggle.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('open');
+    });
+    overlay.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('open');
     });
   </script>
 </body>
